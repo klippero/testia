@@ -1,0 +1,226 @@
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------------------
+WalletFlowTest: test_sin_sesión_la_cartera_redirige_al_identificador
+--------------------------------------------------------------------
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:18:26 +0100
+Processing by WalletController#show as HTML
+Redirected to http://www.example.com/identify
+Filter chain halted as :require_holder! rendered or redirected
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/identify" for 127.0.0.1 at 2026-03-28 20:18:26 +0100
+Processing by IdentifyController#show as HTML
+  Rendering identify/show.html.erb
+  Rendered identify/show.html.erb (Duration: 0.6ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------
+WalletFlowTest: test_flujo_identificador_y_añadir_credencial
+------------------------------------------------------------
+Started POST "/identify" for 127.0.0.1 at 2026-03-28 20:18:26 +0100
+Processing by IdentifyController#create as HTML
+  Parameters: {"holder_sub" => "did:test:holder-1"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:18:26 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 1.4ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 1.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started POST "/wallet/credentials" for 127.0.0.1 at 2026-03-28 20:18:26 +0100
+Processing by WalletController#create_credential as HTML
+  Parameters: {"sd_jwt_raw" => "eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJpc3MiOiJodHRwczovL3dhbGxldC1hcHAuZXhhbXBsZSIsImlhdCI6MTc3NDcyNTUwNiwianRpIjoiMDEzM2ExZjEtNGQwYi00MDRiLWIyZGEtZWQyNDg0OWNmOWNjIiwidmMiOnsidHlwZSI6WyJWZXJpZmlhYmxlQ3JlZGVudGlhbCIsIlBlcnNvbklkZW50aWZpY2F0aW9uRGF0YSJdLCJjcmVkZW50aWFsU3ViamVjdCI6eyJnaXZlbl9uYW1lIjoiVyJ9fX0.tIo76b-a-Jl_fJBiEUH8Ke5D6nCSY_rCbO-gyvpvWyiTP3GmXJy4B7bj_jboU5kUdLvUNDZajWwNeCp4hMvCIQ"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:18:26 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 0ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------------------
+WalletFlowTest: test_cerrar_sesión_borra_titular_y_vuelve_al_formulario
+-----------------------------------------------------------------------
+Started POST "/identify" for 127.0.0.1 at 2026-03-28 20:18:26 +0100
+Processing by IdentifyController#create as HTML
+  Parameters: {"holder_sub" => "did:test:holder-2"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started DELETE "/identify" for 127.0.0.1 at 2026-03-28 20:18:26 +0100
+Processing by IdentifyController#destroy as HTML
+Redirected to http://www.example.com/identify
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:18:26 +0100
+Processing by WalletController#show as HTML
+Redirected to http://www.example.com/identify
+Filter chain halted as :require_holder! rendered or redirected
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------------------
+WalletFlowTest: test_cerrar_sesión_borra_titular_y_vuelve_al_formulario
+-----------------------------------------------------------------------
+Started POST "/identify" for 127.0.0.1 at 2026-03-28 20:27:12 +0100
+Processing by IdentifyController#create as HTML
+  Parameters: {"holder_sub" => "did:test:holder-2"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started DELETE "/identify" for 127.0.0.1 at 2026-03-28 20:27:12 +0100
+Processing by IdentifyController#destroy as HTML
+Redirected to http://www.example.com/identify
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:27:12 +0100
+Processing by WalletController#show as HTML
+Redirected to http://www.example.com/identify
+Filter chain halted as :require_holder! rendered or redirected
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------------------
+WalletFlowTest: test_sin_sesión_la_cartera_redirige_al_identificador
+--------------------------------------------------------------------
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:27:12 +0100
+Processing by WalletController#show as HTML
+Redirected to http://www.example.com/identify
+Filter chain halted as :require_holder! rendered or redirected
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/identify" for 127.0.0.1 at 2026-03-28 20:27:12 +0100
+Processing by IdentifyController#show as HTML
+  Rendering identify/show.html.erb
+  Rendered identify/show.html.erb (Duration: 1.4ms | GC: 0.0ms)
+Completed 200 OK in 4ms (Views: 1.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------
+WalletFlowTest: test_flujo_identificador_y_añadir_credencial
+------------------------------------------------------------
+Started POST "/identify" for 127.0.0.1 at 2026-03-28 20:27:12 +0100
+Processing by IdentifyController#create as HTML
+  Parameters: {"holder_sub" => "did:test:holder-1"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:27:12 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 2.5ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 2.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started POST "/wallet/credentials" for 127.0.0.1 at 2026-03-28 20:27:12 +0100
+Processing by WalletController#create_credential as HTML
+  Parameters: {"sd_jwt_raw" => "eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJpc3MiOiJodHRwczovL3dhbGxldC1hcHAuZXhhbXBsZSIsImlhdCI6MTc3NDcyNjAzMiwianRpIjoiOTQ3Nzk1MTAtMTFkZC00NmIyLWIyNTItNTBkZTAwZTRhMmQxIiwidmMiOnsidHlwZSI6WyJWZXJpZmlhYmxlQ3JlZGVudGlhbCIsIlBlcnNvbklkZW50aWZpY2F0aW9uRGF0YSJdLCJjcmVkZW50aWFsU3ViamVjdCI6eyJnaXZlbl9uYW1lIjoiVyJ9fX0.aDYdu4SU0GEQ-wtBsK_HXaheS-TJCQsmFmSsZsDAub4Jn4e_JUNh9NlIf-QYd11wcRbV4_Uo6ryx5yW_L81_jg"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:27:12 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 0.5ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------
+WalletFlowTest: test_solicitar_emisión_al_emisor_guarda_credencial
+------------------------------------------------------------------
+Started POST "/identify" for 127.0.0.1 at 2026-03-28 20:27:12 +0100
+Processing by IdentifyController#create as HTML
+  Parameters: {"holder_sub" => "did:test:holder-issue"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started POST "/wallet/issuance/request" for 127.0.0.1 at 2026-03-28 20:27:12 +0100
+Processing by WalletController#request_issuance as HTML
+  Parameters: {"given_name" => "Ana", "family_name" => "López"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:27:12 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 0.6ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------
+WalletFlowTest: test_flujo_identificador_y_añadir_credencial
+------------------------------------------------------------
+Started POST "/identify" for 127.0.0.1 at 2026-03-28 20:29:29 +0100
+Processing by IdentifyController#create as HTML
+  Parameters: {"holder_sub" => "did:test:holder-1"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:29:29 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 1.3ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 1.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started POST "/wallet/credentials" for 127.0.0.1 at 2026-03-28 20:29:29 +0100
+Processing by WalletController#create_credential as HTML
+  Parameters: {"sd_jwt_raw" => "eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJpc3MiOiJodHRwczovL3dhbGxldC1hcHAuZXhhbXBsZSIsImlhdCI6MTc3NDcyNjE2OSwianRpIjoiZGJkMDVkZWQtMWU0ZS00ZDJjLWI0NmUtNWI4MDMzZGMzN2E4IiwidmMiOnsidHlwZSI6WyJWZXJpZmlhYmxlQ3JlZGVudGlhbCIsIlBlcnNvbklkZW50aWZpY2F0aW9uRGF0YSJdLCJjcmVkZW50aWFsU3ViamVjdCI6eyJnaXZlbl9uYW1lIjoiVyJ9fX0.CA9H94myDkFATegKG7wGM-Gkw4B57zMPOCn2LxMw4FV9706iFk14hlDrdrPc1CqF2EoIrd3GSZMK322XKah1XQ"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:29:29 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------
+WalletFlowTest: test_solicitar_emisión_al_emisor_guarda_credencial
+------------------------------------------------------------------
+Started POST "/identify" for 127.0.0.1 at 2026-03-28 20:29:29 +0100
+Processing by IdentifyController#create as HTML
+  Parameters: {"holder_sub" => "did:test:holder-issue"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started POST "/wallet/issuance/request" for 127.0.0.1 at 2026-03-28 20:29:29 +0100
+Processing by WalletController#request_issuance as HTML
+  Parameters: {"given_name" => "Ana", "family_name" => "López"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:29:29 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------------------
+WalletFlowTest: test_sin_sesión_la_cartera_redirige_al_identificador
+--------------------------------------------------------------------
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:29:29 +0100
+Processing by WalletController#show as HTML
+Redirected to http://www.example.com/identify
+Filter chain halted as :require_holder! rendered or redirected
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/identify" for 127.0.0.1 at 2026-03-28 20:29:29 +0100
+Processing by IdentifyController#show as HTML
+  Rendering identify/show.html.erb
+  Rendered identify/show.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------------------
+WalletFlowTest: test_cerrar_sesión_borra_titular_y_vuelve_al_formulario
+-----------------------------------------------------------------------
+Started POST "/identify" for 127.0.0.1 at 2026-03-28 20:29:29 +0100
+Processing by IdentifyController#create as HTML
+  Parameters: {"holder_sub" => "did:test:holder-2"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started DELETE "/identify" for 127.0.0.1 at 2026-03-28 20:29:29 +0100
+Processing by IdentifyController#destroy as HTML
+Redirected to http://www.example.com/identify
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:29:29 +0100
+Processing by WalletController#show as HTML
+Redirected to http://www.example.com/identify
+Filter chain halted as :require_holder! rendered or redirected
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m

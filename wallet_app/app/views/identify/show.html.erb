@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Identificador — Cartera EUDI</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; }
+    a { color: #0b57d0; }
+    .muted { color: #666; font-size: 0.95rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+    input[type="text"] { width: 100%; max-width: 100%; box-sizing: border-box; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+    button, input[type="submit"] { margin-top: 0.75rem; padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; background: #0b57d0; color: #fff; border: none; border-radius: 6px; }
+    .banner { padding: 0.75rem 1rem; border-radius: 6px; margin: 1rem 0; }
+    .banner.ok { background: #ecfdf5; color: #065f46; }
+    .banner.err { background: #fef2f2; color: #991b1b; }
+    .row-actions { margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  </style>
+</head>
+<body>
+  <h1>Cartera EUDI (app titular)</h1>
+  <p class="muted">Al arrancar debes indicar el <strong>identificador del titular</strong> (p. ej. <code>did:web:…</code> o un id estable). Se guarda en la sesión del navegador y determina en qué cartera en memoria se guardan las credenciales.</p>
+
+  <% if notice.present? %>
+    <div class="banner ok" role="status"><%= notice %></div>
+  <% end %>
+  <% if alert.present? %>
+    <div class="banner err" role="alert"><%= alert %></div>
+  <% end %>
+
+  <% if @holder_sub.present? %>
+    <p>Identificador actual: <code><%= @holder_sub %></code></p>
+    <div class="row-actions">
+      <%= link_to "Ir a la cartera", wallet_path %>
+      <%= button_to "Cambiar titular (cerrar sesión)", clear_identify_path, method: :delete, form: { data: { turbo: false } } %>
+    </div>
+    <p class="muted" style="margin-top: 2rem;">Para usar otro titular sin borrar datos del anterior, abre una ventana privada o otro navegador.</p>
+  <% end %>
+
+  <h2 style="margin-top: 2rem;"><%= @holder_sub.present? ? "Cambiar identificador" : "Identificador del titular" %></h2>
+  <%= form_with url: identify_path, method: :post, local: true do |f| %>
+    <%= f.label :holder_sub, "Identificador (holder_sub)" %>
+    <%= f.text_field :holder_sub, value: "", required: true, autocomplete: "off", placeholder: "did:web:ejemplo.org:user:ana" %>
+    <div>
+      <%= f.submit @holder_sub.present? ? "Guardar nuevo identificador" : "Continuar" %>
+    </div>
+  <% end %>
+
+  <p class="muted" style="margin-top: 2rem;">Emisor y registro: app separada (<code>EUDI_ISSUER_APP_URL</code>, por defecto <code>http://localhost:3000</code>). En la cartera puedes <strong>solicitar la emisión</strong> al emisor o pegar un SD-JWT a mano.</p>
+</body>
+</html>

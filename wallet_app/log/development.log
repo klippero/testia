@@ -1,0 +1,273 @@
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[35m (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (0)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-03-28 19:18:09.161468', '2026-03-28 19:18:09.161470') RETURNING "key"[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '535538fd578365489e1ea4aefe64b8d17b3e5c65', '2026-03-28 19:18:09.161904', '2026-03-28 19:18:09.161905') RETURNING "key"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[35m (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (0)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-03-28 19:18:09.164320', '2026-03-28 19:18:09.164320') RETURNING "key"[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Update (0.0ms)[0m  [1m[33mUPDATE "ar_internal_metadata" SET "value" = 'test', "updated_at" = '2026-03-28 19:18:09.164565' WHERE "ar_internal_metadata"."key" = 'environment'[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '535538fd578365489e1ea4aefe64b8d17b3e5c65', '2026-03-28 19:18:09.164741', '2026-03-28 19:18:09.164741') RETURNING "key"[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started GET "/" for ::1 at 2026-03-28 20:21:53 +0100
+Processing by IdentifyController#show as HTML
+  Rendering identify/show.html.erb
+  Rendered identify/show.html.erb (Duration: 1.9ms | GC: 0.1ms)
+Completed 200 OK in 10ms (Views: 5.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/favicon.ico" for ::1 at 2026-03-28 20:21:53 +0100
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started POST "/identify" for ::1 at 2026-03-28 20:22:06 +0100
+Processing by IdentifyController#create as HTML
+  Parameters: {"authenticity_token" => "nGnvx9Hp_JGb0zla0fCfc-BfmAq9V1YK52qvUhmJoetZ-AjAokyK1aywBRtx1EureH1VWOvUD0KRc7VLxsU8bg", "holder_sub" => "did:agnia:santi", "commit" => "Continuar"}
+Redirected to http://localhost:3001/wallet
+Completed 302 Found in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/wallet" for ::1 at 2026-03-28 20:22:06 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 5.2ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 8.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-03-28 20:22:47 +0100
+Processing by IdentifyController#show as HTML
+  Rendering identify/show.html.erb
+  Rendered identify/show.html.erb (Duration: 1.0ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 1.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-03-28 20:27:51 +0100
+Processing by IdentifyController#show as HTML
+  Rendering identify/show.html.erb
+  Rendered identify/show.html.erb (Duration: 2.0ms | GC: 1.1ms)
+Completed 200 OK in 4ms (Views: 3.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.8ms)
+
+
+Started GET "/" for ::1 at 2026-03-28 20:27:58 +0100
+Processing by IdentifyController#show as HTML
+  Rendering identify/show.html.erb
+  Rendered identify/show.html.erb (Duration: 0.9ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 1.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/wallet" for ::1 at 2026-03-28 20:28:03 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 4.9ms | GC: 1.1ms)
+Completed 200 OK in 6ms (Views: 5.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.1ms)
+
+
+Started GET "/" for ::1 at 2026-03-28 20:28:05 +0100
+Processing by IdentifyController#show as HTML
+  Rendering identify/show.html.erb
+  Rendered identify/show.html.erb (Duration: 0.9ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 1.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-03-28 20:28:09 +0100
+Processing by IdentifyController#show as HTML
+  Rendering identify/show.html.erb
+  Rendered identify/show.html.erb (Duration: 1.9ms | GC: 0.0ms)
+Completed 200 OK in 4ms (Views: 3.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.0ms)
+
+
+Started GET "/wallet" for ::1 at 2026-03-28 20:28:14 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 1.4ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 1.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/wallet/issuance/request" for ::1 at 2026-03-28 20:28:44 +0100
+Processing by WalletController#request_issuance as HTML
+  Parameters: {"authenticity_token" => "WztDiVohxh4rXog_BRnzgBTvfn1nZKDvuyxu4C3kRv5cO929aE50eR_x0Dwd3CuSmmP5U6m7KdUUjbka1mCNJg", "given_name" => "Yago", "family_name" => "Alvarez Martín", "commit" => "Solicitar credencial al emisor"}
+Completed 500 Internal Server Error in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant WalletController::IssuerIssuance)
+Caused by: NameError (uninitialized constant WalletController::IssuerIssuance)
+
+Information for: NameError (uninitialized constant WalletController::IssuerIssuance):
+  
+app/controllers/wallet_controller.rb:37:in 'WalletController#request_issuance'
+
+Information for cause: NameError (uninitialized constant WalletController::IssuerIssuance):
+  
+app/controllers/wallet_controller.rb:24:in 'WalletController#request_issuance'
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started POST "/wallet/issuance/request" for ::1 at 2026-03-28 20:29:44 +0100
+Processing by WalletController#request_issuance as HTML
+  Parameters: {"authenticity_token" => "WztDiVohxh4rXog_BRnzgBTvfn1nZKDvuyxu4C3kRv5cO929aE50eR_x0Dwd3CuSmmP5U6m7KdUUjbka1mCNJg", "given_name" => "Yago", "family_name" => "Alvarez Martín", "commit" => "Solicitar credencial al emisor"}
+Completed 500 Internal Server Error in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant IssuerIssuance)
+Caused by: NameError (uninitialized constant IssuerIssuance)
+
+Information for: NameError (uninitialized constant IssuerIssuance):
+  
+app/controllers/wallet_controller.rb:37:in 'WalletController#request_issuance'
+
+Information for cause: NameError (uninitialized constant IssuerIssuance):
+  
+app/controllers/wallet_controller.rb:24:in 'WalletController#request_issuance'
+Started DELETE "/identify" for ::1 at 2026-03-28 20:29:48 +0100
+Processing by IdentifyController#destroy as HTML
+  Parameters: {"authenticity_token" => "fPFu7SMgjz2-EI9Nf_QgaFvNPmL-C-2WYVUSyIHhLau-v20Dvo4FntkedsI2y2lWijOrjJtZQL5u1brqpgbwQg"}
+Redirected to http://localhost:3001/identify
+Completed 302 Found in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/identify" for ::1 at 2026-03-28 20:29:48 +0100
+Processing by IdentifyController#show as HTML
+  Rendering identify/show.html.erb
+  Rendered identify/show.html.erb (Duration: 1.2ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 2.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/identify" for ::1 at 2026-03-28 20:29:56 +0100
+Processing by IdentifyController#create as HTML
+  Parameters: {"authenticity_token" => "TB_NvLMrNksnHUY6h9Dsubpdbrgwwfj8bb-qjWeiQyaJjiq7wI5ADxB-ensn9DhhIn-j6mZCobQbprCUuO7eow", "holder_sub" => "did:agnia:lucas", "commit" => "Continuar"}
+Redirected to http://localhost:3001/wallet
+Completed 302 Found in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/wallet" for ::1 at 2026-03-28 20:29:56 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 2.4ms | GC: 0.0ms)
+Completed 200 OK in 14ms (Views: 10.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started POST "/wallet/issuance/request" for ::1 at 2026-03-28 20:30:08 +0100
+Processing by WalletController#request_issuance as HTML
+  Parameters: {"authenticity_token" => "VOT3YJQOXBzxX_1MBhfIP31ZrWy9nAa7GDGiVKHNk1RT5GlUpmHue8XwpU8e0hAt89UqQnNDj4G3kHWuWklYjA", "given_name" => "S", "family_name" => "A", "commit" => "Solicitar credencial al emisor"}
+Completed 500 Internal Server Error in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant IssuerIssuance)
+Caused by: NameError (uninitialized constant IssuerIssuance)
+
+Information for: NameError (uninitialized constant IssuerIssuance):
+  
+app/controllers/wallet_controller.rb:37:in 'WalletController#request_issuance'
+
+Information for cause: NameError (uninitialized constant IssuerIssuance):
+  
+app/controllers/wallet_controller.rb:24:in 'WalletController#request_issuance'
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started GET "/" for ::1 at 2026-03-28 20:30:53 +0100
+Processing by IdentifyController#show as HTML
+  Rendering identify/show.html.erb
+  Rendered identify/show.html.erb (Duration: 1.9ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 4.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/wallet" for ::1 at 2026-03-28 20:31:10 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 4.7ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 5.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/wallet/issuance/request" for ::1 at 2026-03-28 20:31:15 +0100
+Processing by WalletController#request_issuance as HTML
+  Parameters: {"authenticity_token" => "WX1KzRn4iRY4yvcmtvxTHxJQSka5lJhNLGf7JWohGn1efdT5K5c7cQxlryWuOYsNnNzNaHdLEXeDxizfkaXRpQ", "given_name" => "", "family_name" => "", "commit" => "Solicitar credencial al emisor"}
+Redirected to http://localhost:3001/wallet
+Completed 302 Found in 54ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 2.3ms)
+
+
+Started GET "/wallet" for ::1 at 2026-03-28 20:31:15 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 1.8ms | GC: 0.6ms)
+Completed 200 OK in 2ms (Views: 2.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.6ms)
+
+
+Started POST "/wallet/issuance/request" for ::1 at 2026-03-28 20:31:32 +0100
+Processing by WalletController#request_issuance as HTML
+  Parameters: {"authenticity_token" => "7olQFVqXeOQOIPeyiWlmvz1Bivf0jSvTPabZ-Kmjb5Ppic4haPjKgzqPr7GRrL6ts80N2TpSoumSBw4CUiekSw", "given_name" => "s", "family_name" => "a", "commit" => "Solicitar credencial al emisor"}
+Redirected to http://localhost:3001/wallet
+Completed 302 Found in 15ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 2.0ms)
+
+
+Started GET "/wallet" for ::1 at 2026-03-28 20:31:32 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 3.1ms | GC: 1.5ms)
+Completed 200 OK in 4ms (Views: 4.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 2.0ms)
+
+
+Started GET "/wallet" for ::1 at 2026-03-28 20:31:50 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 5.0ms | GC: 2.7ms)
+Completed 200 OK in 6ms (Views: 5.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 2.7ms)
+
+
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started GET "/" for ::1 at 2026-03-28 20:40:38 +0100
+Processing by IdentifyController#show as HTML
+  Rendering identify/show.html.erb
+  Rendered identify/show.html.erb (Duration: 1.9ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 4.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/wallet" for ::1 at 2026-03-28 20:40:42 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 5.3ms | GC: 0.0ms)
+Completed 200 OK in 15ms (Views: 10.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/wallet/issuance/request" for ::1 at 2026-03-28 20:40:47 +0100
+Processing by WalletController#request_issuance as HTML
+  Parameters: {"authenticity_token" => "EI5LEUsLLDckSEkEeGS7oI8F1QMy3WPluPdwDsaqpOcXjtUleWSeUBDnEQdgoWOyAYlSLfwC6t8XVqf0PS5vPw", "given_name" => "", "family_name" => "", "commit" => "Solicitar credencial al emisor"}
+Redirected to http://localhost:3001/wallet
+Completed 302 Found in 55ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/wallet" for ::1 at 2026-03-28 20:40:47 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 1.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 1.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/wallet/issuance/request" for ::1 at 2026-03-28 20:41:15 +0100
+Processing by WalletController#request_issuance as HTML
+  Parameters: {"authenticity_token" => "j10G00I4zy3mBDISktTHHzs10MNkTrDAoV-KP5fMQl2IXZjncFd9StKrahGKER8NtblX7aqROfoO_l3FbEiJhQ", "given_name" => "San", "family_name" => "Al", "commit" => "Solicitar credencial al emisor"}
+Redirected to http://localhost:3001/wallet
+Completed 302 Found in 9ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/wallet" for ::1 at 2026-03-28 20:41:15 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 1.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 1.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+

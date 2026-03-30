@@ -1,0 +1,41 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "rdbg",
+      "name": "Depurar archivo Ruby actual",
+      "request": "launch",
+      "script": "${file}",
+      "cwd": "${workspaceFolder}",
+      "useBundler": false,
+      "env": {
+        "RUBYOPT": "-I${workspaceFolder}/lib -I${workspaceFolder}/test"
+      }
+    },
+    {
+      "type": "rdbg",
+      "name": "Depurar test/run.rb (suite completa)",
+      "request": "launch",
+      "script": "${workspaceFolder}/test/run.rb",
+      "cwd": "${workspaceFolder}",
+      "useBundler": false
+    },
+    {
+      "type": "rdbg",
+      "name": "Ejecutar script con argumentos…",
+      "request": "launch",
+      "script": "${file}",
+      "cwd": "${workspaceFolder}",
+      "args": [],
+      "askParameters": true,
+      "useBundler": false
+    },
+    {
+      "type": "rdbg",
+      "name": "Adjuntar a rdbg (localhost:12345)",
+      "request": "attach",
+      "rdbgPath": "rdbg",
+      "debugPort": "12345"
+    }
+  ]
+}

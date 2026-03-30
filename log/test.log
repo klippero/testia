@@ -1,0 +1,445 @@
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------------------------------------
+IssuanceDeliverTest: test_POST_issuance/deliver_emisor_config_registra_y_llena_cartera
+--------------------------------------------------------------------------------------
+Started POST "/api/v1/issuance/deliver" for 127.0.0.1 at 2026-03-28 20:05:40 +0100
+Processing by Api::V1::IssuanceController#deliver as JSON
+  Parameters: {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "API", "family_name" => "Test"}, "issuance" => {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "API", "family_name" => "Test"}}}
+Completed 200 OK in 5ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------------------------
+HomeAndRegistryTest: test_home_incluye_enlaces_a_cartera_y_registro
+-------------------------------------------------------------------
+Started GET "/" for 127.0.0.1 at 2026-03-28 20:05:46 +0100
+Processing by HomeController#index as HTML
+  Rendering home/index.html.erb
+  Rendered home/index.html.erb (Duration: 0.2ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------------------------
+HomeAndRegistryTest: test_añadir_credencial_desde_el_formulario_de_la_cartera
+-----------------------------------------------------------------------------
+Started POST "/wallet/credentials" for 127.0.0.1 at 2026-03-28 20:05:46 +0100
+Processing by WalletController#create_credential as HTML
+  Parameters: {"sd_jwt_raw" => "eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJpc3MiOiJodHRwczovL3dhbGxldC1mb3JtLmV4YW1wbGUiLCJpYXQiOjE3NzQ3MjQ3NDYsImp0aSI6IjBlNzkxODQzLTBlMzMtNDBhMS05NTM4LWJhMzE5NzRlZGRjZiIsInZjIjp7InR5cGUiOlsiVmVyaWZpYWJsZUNyZWRlbnRpYWwiLCJQZXJzb25JZGVudGlmaWNhdGlvbkRhdGEiXSwiY3JlZGVudGlhbFN1YmplY3QiOnsiZ2l2ZW5fbmFtZSI6IkZvcm0ifX19.2_Ftrm0wC5Vh-jgM5HU8LKYsoi3DH0F6rbo1iVs8Q5e6pZpu0s4CL0kgCAkuTrzF2E7pVkVaVrUXtAcvO_Z0wA"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:05:46 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 6.0ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 6.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------
+HomeAndRegistryTest: test_página_del_registro_responde
+------------------------------------------------------
+Started GET "/registry" for 127.0.0.1 at 2026-03-28 20:05:46 +0100
+Processing by RegistryController#show as HTML
+  Rendering registry/show.html.erb
+  Rendered registry/show.html.erb (Duration: 0.7ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 1.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------------------------------
+HomeAndRegistryTest: test_página_de_la_cartera_responde_y_muestra_titular
+-------------------------------------------------------------------------
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:05:46 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------------------------------------
+HomeAndRegistryTest: test_añadir_credencial_inválida_muestra_mensaje_sin_error_500
+----------------------------------------------------------------------------------
+Started POST "/wallet/credentials" for 127.0.0.1 at 2026-03-28 20:05:46 +0100
+Processing by WalletController#create_credential as HTML
+  Parameters: {"sd_jwt_raw" => "esto-no-es-un-sd-jwt"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:05:46 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 0ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------------------------------------
+IssuanceDeliverTest: test_POST_issuance/deliver_emisor_config_registra_y_llena_cartera
+--------------------------------------------------------------------------------------
+Started POST "/api/v1/issuance/deliver" for 127.0.0.1 at 2026-03-28 20:05:46 +0100
+Processing by Api::V1::IssuanceController#deliver as JSON
+  Parameters: {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "API", "family_name" => "Test"}, "issuance" => {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "API", "family_name" => "Test"}}}
+Completed 200 OK in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------
+ApiV1EudiTest: test_demo_issue_returns_sd_jwt
+---------------------------------------------
+Started POST "/api/v1/demo/issue" for 127.0.0.1 at 2026-03-28 20:05:46 +0100
+Processing by Api::V1::DemoController#issue as JSON
+  Parameters: {"issuer_id" => "https://issuer.example", "types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "Test"}, "demo" => {"issuer_id" => "https://issuer.example", "types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "Test"}}}
+Completed 200 OK in 1ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------
+ApiV1EudiTest: test_health_returns_ok
+-------------------------------------
+Started GET "/api/v1/health" for 127.0.0.1 at 2026-03-28 20:05:46 +0100
+Processing by Api::V1::HealthController#show as HTML
+Completed 200 OK in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------
+ApiV1EudiTest: test_health_returns_ok
+-------------------------------------
+Started GET "/api/v1/health" for 127.0.0.1 at 2026-03-28 20:07:16 +0100
+Processing by Api::V1::HealthController#show as HTML
+Completed 200 OK in 26ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------
+ApiV1EudiTest: test_demo_issue_returns_sd_jwt
+---------------------------------------------
+Started POST "/api/v1/demo/issue" for 127.0.0.1 at 2026-03-28 20:07:16 +0100
+Processing by Api::V1::DemoController#issue as JSON
+  Parameters: {"issuer_id" => "https://issuer.example", "types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "Test"}, "demo" => {"issuer_id" => "https://issuer.example", "types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "Test"}}}
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------------------------------------
+IssuanceDeliverTest: test_POST_issuance/deliver_emisor_config_registra_y_llena_cartera
+--------------------------------------------------------------------------------------
+Started POST "/api/v1/issuance/deliver" for 127.0.0.1 at 2026-03-28 20:07:16 +0100
+Processing by Api::V1::IssuanceController#deliver as JSON
+  Parameters: {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "API", "family_name" => "Test"}, "issuance" => {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "API", "family_name" => "Test"}}}
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------------------------
+HomeAndRegistryTest: test_home_incluye_enlaces_a_cartera_y_registro
+-------------------------------------------------------------------
+Started GET "/" for 127.0.0.1 at 2026-03-28 20:07:16 +0100
+Processing by HomeController#index as HTML
+  Rendering home/index.html.erb
+  Rendered home/index.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 2.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.7ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------
+HomeAndRegistryTest: test_página_del_registro_responde
+------------------------------------------------------
+Started GET "/registry" for 127.0.0.1 at 2026-03-28 20:07:16 +0100
+Processing by RegistryController#show as HTML
+  Rendering registry/show.html.erb
+  Rendered registry/show.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------------------------------------
+HomeAndRegistryTest: test_añadir_credencial_inválida_muestra_mensaje_sin_error_500
+----------------------------------------------------------------------------------
+Started POST "/wallet/credentials" for 127.0.0.1 at 2026-03-28 20:07:16 +0100
+Processing by WalletController#create_credential as HTML
+  Parameters: {"sd_jwt_raw" => "esto-no-es-un-sd-jwt"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.5ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:07:16 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 4.0ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 4.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------------------------
+HomeAndRegistryTest: test_añadir_credencial_desde_el_formulario_de_la_cartera
+-----------------------------------------------------------------------------
+Started POST "/wallet/credentials" for 127.0.0.1 at 2026-03-28 20:07:16 +0100
+Processing by WalletController#create_credential as HTML
+  Parameters: {"sd_jwt_raw" => "eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJpc3MiOiJodHRwczovL3dhbGxldC1mb3JtLmV4YW1wbGUiLCJpYXQiOjE3NzQ3MjQ4MzYsImp0aSI6ImE1YmMxN2M0LTc3YTgtNGQ0NC1iMDA2LThlZDNlMjA3NGFjNiIsInZjIjp7InR5cGUiOlsiVmVyaWZpYWJsZUNyZWRlbnRpYWwiLCJQZXJzb25JZGVudGlmaWNhdGlvbkRhdGEiXSwiY3JlZGVudGlhbFN1YmplY3QiOnsiZ2l2ZW5fbmFtZSI6IkZvcm0ifX19.cWBY1hFWGYAEPg-PA6ck2vPYlMxUP9Kx-_8cr0qENC8VUgTNjGPR_rVwYyNeg-GY4azVwyQh3VAGOzfnLWPvWw"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:07:16 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 0.6ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------------------------------
+HomeAndRegistryTest: test_página_de_la_cartera_responde_y_muestra_titular
+-------------------------------------------------------------------------
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:07:16 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 0.5ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------
+ApiV1EudiTest: test_demo_issue_returns_sd_jwt
+---------------------------------------------
+Started POST "/api/v1/demo/issue" for 127.0.0.1 at 2026-03-28 20:10:14 +0100
+Processing by Api::V1::DemoController#issue as JSON
+  Parameters: {"issuer_id" => "https://issuer.example", "types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "Test"}, "demo" => {"issuer_id" => "https://issuer.example", "types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "Test"}}}
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------
+ApiV1EudiTest: test_health_returns_ok
+-------------------------------------
+Started GET "/api/v1/health" for 127.0.0.1 at 2026-03-28 20:10:14 +0100
+Processing by Api::V1::HealthController#show as HTML
+Completed 200 OK in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------------------------------------
+HomeAndRegistryTest: test_añadir_credencial_inválida_muestra_mensaje_sin_error_500
+----------------------------------------------------------------------------------
+Started POST "/wallet/credentials" for 127.0.0.1 at 2026-03-28 20:10:14 +0100
+Processing by WalletController#create_credential as HTML
+  Parameters: {"sd_jwt_raw" => "esto-no-es-un-sd-jwt"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:10:14 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 2.9ms | GC: 0.0ms)
+Completed 200 OK in 4ms (Views: 3.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------
+HomeAndRegistryTest: test_página_del_registro_responde
+------------------------------------------------------
+Started GET "/registry" for 127.0.0.1 at 2026-03-28 20:10:14 +0100
+Processing by RegistryController#show as HTML
+  Rendering registry/show.html.erb
+  Rendered registry/show.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------------------------------
+HomeAndRegistryTest: test_página_de_la_cartera_responde_y_muestra_titular
+-------------------------------------------------------------------------
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:10:14 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 0ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------------------------
+HomeAndRegistryTest: test_home_incluye_enlaces_a_cartera_y_registro
+-------------------------------------------------------------------
+Started GET "/" for 127.0.0.1 at 2026-03-28 20:10:14 +0100
+Processing by HomeController#index as HTML
+  Rendering home/index.html.erb
+  Rendered home/index.html.erb (Duration: 0.2ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------------------------
+HomeAndRegistryTest: test_añadir_credencial_desde_el_formulario_de_la_cartera
+-----------------------------------------------------------------------------
+Started POST "/wallet/credentials" for 127.0.0.1 at 2026-03-28 20:10:14 +0100
+Processing by WalletController#create_credential as HTML
+  Parameters: {"sd_jwt_raw" => "eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJpc3MiOiJodHRwczovL3dhbGxldC1mb3JtLmV4YW1wbGUiLCJpYXQiOjE3NzQ3MjUwMTQsImp0aSI6IjQzOGZhNDA2LTMzNWYtNDhmYi1iYWE5LWU3Njk4ZGJjOGRmYSIsInZjIjp7InR5cGUiOlsiVmVyaWZpYWJsZUNyZWRlbnRpYWwiLCJQZXJzb25JZGVudGlmaWNhdGlvbkRhdGEiXSwiY3JlZGVudGlhbFN1YmplY3QiOnsiZ2l2ZW5fbmFtZSI6IkZvcm0ifX19.-kbw10KISj0Hbmra974Tx0x-pf78lwJqlc2OPiuaXz5-2vLcfrrkzOsDqBnsSQp6vsn5GcPZSOO0wzraUWVY3g"}
+Redirected to http://www.example.com/wallet
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/wallet" for 127.0.0.1 at 2026-03-28 20:10:14 +0100
+Processing by WalletController#show as HTML
+  Rendering wallet/show.html.erb
+  Rendered wallet/show.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 0ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------------------------------------
+IssuanceDeliverTest: test_POST_issuance/deliver_emisor_config_registra_y_llena_cartera
+--------------------------------------------------------------------------------------
+Started POST "/api/v1/issuance/deliver" for 127.0.0.1 at 2026-03-28 20:10:14 +0100
+Processing by Api::V1::IssuanceController#deliver as JSON
+  Parameters: {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "API", "family_name" => "Test"}, "issuance" => {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "API", "family_name" => "Test"}}}
+Completed 200 OK in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------
+HomeAndRegistryTest: test_página_del_registro_responde
+------------------------------------------------------
+Started GET "/registry" for 127.0.0.1 at 2026-03-28 20:18:14 +0100
+Processing by RegistryController#show as HTML
+  Rendering registry/show.html.erb
+  Rendered registry/show.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------------------------
+HomeAndRegistryTest: test_home_enlaces_a_cartera_externa_y_registro
+-------------------------------------------------------------------
+Started GET "/" for 127.0.0.1 at 2026-03-28 20:18:14 +0100
+Processing by HomeController#index as HTML
+  Rendering home/index.html.erb
+  Rendered home/index.html.erb (Duration: 0.2ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------------------------------------------
+IssuanceDeliverTest: test_POST_issuance/deliver_emisor_config_registra_y_devuelve_sd_jwt
+----------------------------------------------------------------------------------------
+Started POST "/api/v1/issuance/deliver" for 127.0.0.1 at 2026-03-28 20:18:14 +0100
+Processing by Api::V1::IssuanceController#deliver as JSON
+  Parameters: {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "API", "family_name" => "Test"}, "issuance" => {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "API", "family_name" => "Test"}}}
+Completed 200 OK in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------
+ApiV1EudiTest: test_health_returns_ok
+-------------------------------------
+Started GET "/api/v1/health" for 127.0.0.1 at 2026-03-28 20:18:14 +0100
+Processing by Api::V1::HealthController#show as HTML
+Completed 200 OK in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------
+ApiV1EudiTest: test_demo_issue_returns_sd_jwt
+---------------------------------------------
+Started POST "/api/v1/demo/issue" for 127.0.0.1 at 2026-03-28 20:18:14 +0100
+Processing by Api::V1::DemoController#issue as JSON
+  Parameters: {"issuer_id" => "https://issuer.example", "types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "Test"}, "demo" => {"issuer_id" => "https://issuer.example", "types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "Test"}}}
+Completed 200 OK in 1ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------
+HomeAndRegistryTest: test_página_del_registro_responde
+------------------------------------------------------
+Started GET "/registry" for 127.0.0.1 at 2026-03-28 20:27:34 +0100
+Processing by RegistryController#show as HTML
+  Rendering registry/show.html.erb
+  Rendered registry/show.html.erb (Duration: 0.5ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------------------------
+HomeAndRegistryTest: test_home_enlaces_a_cartera_externa_y_registro
+-------------------------------------------------------------------
+Started GET "/" for 127.0.0.1 at 2026-03-28 20:27:34 +0100
+Processing by HomeController#index as HTML
+  Rendering home/index.html.erb
+  Rendered home/index.html.erb (Duration: 0.2ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------------------------------------------
+IssuanceDeliverTest: test_POST_issuance/deliver_emisor_config_registra_y_devuelve_sd_jwt
+----------------------------------------------------------------------------------------
+Started POST "/api/v1/issuance/deliver" for 127.0.0.1 at 2026-03-28 20:27:34 +0100
+Processing by Api::V1::IssuanceController#deliver as JSON
+  Parameters: {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "API", "family_name" => "Test"}, "issuance" => {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "API", "family_name" => "Test"}}}
+Completed 200 OK in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------
+ApiV1EudiTest: test_health_returns_ok
+-------------------------------------
+Started GET "/api/v1/health" for 127.0.0.1 at 2026-03-28 20:27:34 +0100
+Processing by Api::V1::HealthController#show as HTML
+Completed 200 OK in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------
+ApiV1EudiTest: test_demo_issue_returns_sd_jwt
+---------------------------------------------
+Started POST "/api/v1/demo/issue" for 127.0.0.1 at 2026-03-28 20:27:34 +0100
+Processing by Api::V1::DemoController#issue as JSON
+  Parameters: {"issuer_id" => "https://issuer.example", "types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "Test"}, "demo" => {"issuer_id" => "https://issuer.example", "types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "Test"}}}
+Completed 200 OK in 1ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------
+ApiV1EudiTest: test_demo_issue_returns_sd_jwt
+---------------------------------------------
+Started POST "/api/v1/demo/issue" for 127.0.0.1 at 2026-03-28 20:39:33 +0100
+Processing by Api::V1::DemoController#issue as JSON
+  Parameters: {"issuer_id" => "https://issuer.example", "types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "Test"}, "demo" => {"issuer_id" => "https://issuer.example", "types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "Test"}}}
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------
+ApiV1EudiTest: test_health_returns_ok
+-------------------------------------
+Started GET "/api/v1/health" for 127.0.0.1 at 2026-03-28 20:39:33 +0100
+Processing by Api::V1::HealthController#show as HTML
+Completed 200 OK in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------------------------
+HomeAndRegistryTest: test_home_enlaces_a_cartera_externa_y_registro
+-------------------------------------------------------------------
+Started GET "/" for 127.0.0.1 at 2026-03-28 20:39:33 +0100
+Processing by HomeController#index as HTML
+  Rendering home/index.html.erb
+  Rendered home/index.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------
+HomeAndRegistryTest: test_página_del_registro_responde
+------------------------------------------------------
+Started GET "/registry" for 127.0.0.1 at 2026-03-28 20:39:33 +0100
+Processing by RegistryController#show as HTML
+  Rendering registry/show.html.erb
+  Rendered registry/show.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------------------------------------------
+IssuanceDeliverTest: test_POST_issuance/deliver_emisor_config_registra_y_devuelve_sd_jwt
+----------------------------------------------------------------------------------------
+Started POST "/api/v1/issuance/deliver" for 127.0.0.1 at 2026-03-28 20:39:33 +0100
+Processing by Api::V1::IssuanceController#deliver as JSON
+  Parameters: {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "API", "family_name" => "Test"}, "issuance" => {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "API", "family_name" => "Test"}}}
+Completed 200 OK in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------
+TslApiTest: test_GET_api_tsl_manifiesto_y_estado_por_jti
+--------------------------------------------------------
+Started POST "/api/v1/issuance/deliver" for 127.0.0.1 at 2026-03-28 20:39:33 +0100
+Processing by Api::V1::IssuanceController#deliver as JSON
+  Parameters: {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "TSL"}, "issuance" => {"types" => ["PersonIdentificationData"], "credential_subject" => {"given_name" => "TSL"}}}
+Completed 200 OK in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/api/v1/tsl" for 127.0.0.1 at 2026-03-28 20:39:33 +0100
+Processing by Api::V1::TslController#show as HTML
+Completed 200 OK in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/api/v1/tsl/status?jti=6b825df9-a4fe-4e5c-ad98-b7193f2dad2d" for 127.0.0.1 at 2026-03-28 20:39:33 +0100
+Processing by Api::V1::TslController#status as HTML
+  Parameters: {"jti" => "6b825df9-a4fe-4e5c-ad98-b7193f2dad2d"}
+Completed 200 OK in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started POST "/api/v1/tsl/revoke" for 127.0.0.1 at 2026-03-28 20:39:33 +0100
+Processing by Api::V1::TslController#revoke as JSON
+  Parameters: {"jti" => "6b825df9-a4fe-4e5c-ad98-b7193f2dad2d", "reason" => "test", "tsl" => {"jti" => "6b825df9-a4fe-4e5c-ad98-b7193f2dad2d", "reason" => "test"}}
+Completed 200 OK in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started GET "/api/v1/tsl/status?jti=6b825df9-a4fe-4e5c-ad98-b7193f2dad2d" for 127.0.0.1 at 2026-03-28 20:39:33 +0100
+Processing by Api::V1::TslController#status as HTML
+  Parameters: {"jti" => "6b825df9-a4fe-4e5c-ad98-b7193f2dad2d"}
+Completed 200 OK in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m

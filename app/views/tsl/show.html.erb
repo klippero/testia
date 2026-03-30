@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TSL — Token Status List</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 56rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; }
+    a { color: #0b57d0; }
+    .muted { color: #666; font-size: 0.95rem; }
+    code { font-size: 0.88rem; background: #f4f4f5; padding: 0.1rem 0.35rem; border-radius: 4px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: 0.85rem; }
+    th, td { text-align: left; border-bottom: 1px solid #ddd; padding: 0.45rem 0.5rem; vertical-align: top; word-break: break-all; }
+    th { color: #555; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.04em; }
+    .ok { color: #047857; font-weight: 600; }
+    .bad { color: #b91c1c; font-weight: 600; }
+    pre { background: #f4f4f5; padding: 0.75rem; border-radius: 6px; overflow-x: auto; font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+  <p><a href="<%= root_path %>">← Inicio</a></p>
+  <h1>Token Status List (TSL)</h1>
+  <p class="muted">Ledger append-only: cada bloque enlaza al hash del anterior (como una cadena de bloques simplificada). Sirve para revocación / suspensión por <code>jti</code>.</p>
+  <p>
+    Cadena <span class="<%= @data["verified"] ? "ok" : "bad" %>"><%= @data["verified"] ? "íntegra" : "NO verificada" %></span> ·
+    Bloques: <strong><%= @data["block_count"] %></strong> ·
+    Cabeza: <code><%= @data["head_hash"] %></code>
+  </p>
+  <p class="muted">API: <code>GET <%= api_v1_tsl_path %></code> · <code>GET <%= api_v1_tsl_path %>?full=1</code> · <code>GET <%= api_v1_tsl_status_path %>?jti=…</code></p>
+
+  <% blocks = @data["blocks"] || [] %>
+  <% if blocks.empty? %>
+    <p class="muted">Aún no hay bloques. Emite una credencial (<code>POST /api/v1/issuance/deliver</code>) para registrar el <code>jti</code>.</p>
+  <% else %>
+    <h2>Bloques (más reciente abajo)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Operación</th>
+          <th>jti</th>
+          <th>Estado</th>
+          <th>Emisor</th>
+          <th>prev_hash</th>
+          <th>block_hash</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% blocks.each do |b| %>
+          <tr>
+            <td><%= b["index"] %></td>
+            <td><%= b["operation"] %></td>
+            <td><code><%= b["jti"] %></code></td>
+            <td><strong><%= b["status"] %></strong></td>
+            <td><code><%= b["issuer_id"] %></code></td>
+            <td><code title="<%= b["prev_hash"] %>"><%= b["prev_hash"].to_s.byteslice(0, 12) %>…</code></td>
+            <td><code title="<%= b["block_hash"] %>"><%= b["block_hash"].to_s.byteslice(0, 12) %>…</code></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+</body>
+</html>

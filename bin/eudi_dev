@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Arranca emisor/registry (puerto 3000) y cartera titular (3001) en el mismo proceso.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+echo "Emisor + trust registry: http://localhost:3000"
+echo "Cartera titular:         http://localhost:3001 (pide identificador al entrar)"
+trap 'kill 0' INT TERM EXIT
+(cd "$ROOT" && exec bundle exec rails s -b 127.0.0.1 -p 3000) &
+(cd "$ROOT/wallet_app" && exec bundle exec rails s -b 127.0.0.1 -p 3001) &
+wait

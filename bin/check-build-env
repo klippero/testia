@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Comprueba que el sistema pueda compilar extensiones nativas de Ruby (como hace Bundler).
+set -e
+TMP=$(mktemp /tmp/testia-cc-test.XXXXXX.c)
+trap 'rm -f "$TMP" "${TMP%.c}"' EXIT
+printf '%s\n' 'int main(void) { return 0; }' >"$TMP"
+if ! cc -o "${TMP%.c}" "$TMP" 2>/dev/null; then
+  echo "No se puede compilar con \`cc\`. En macOS suele faltar Xcode CLT o la licencia de Xcode."
+  echo ""
+  echo "  xcode-select --install"
+  echo "  sudo xcodebuild -license accept"
+  echo ""
+  echo "Después ejecuta de nuevo: bundle install"
+  exit 1
+fi
+echo "Compilador OK: puedes ejecutar bundle install"

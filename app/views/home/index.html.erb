@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testia — EUDI</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; }
+    a { color: #0b57d0; }
+    ul { padding-left: 1.25rem; }
+  </style>
+</head>
+<body>
+  <h1>Testia (EUDI)</h1>
+  <p>App del <strong>emisor</strong> y <strong>trust registry</strong>. La <strong>cartera</strong> (puerto 3001) solicita la emisión con <code>POST /api/v1/issuance/deliver</code> y guarda el <code>sd_jwt</code>. También puedes llamar a la API manualmente (curl, etc.).</p>
+  <ul>
+    <li><a href="<%= ENV.fetch("EUDI_WALLET_APP_URL", "http://localhost:3001") %>" target="_blank" rel="noopener">Cartera titular (app separada)</a></li>
+    <li><a href="<%= registry_path %>">Estado del registro de confianza</a></li>
+    <li><a href="<%= tsl_path %>">Token Status List (TSL) — ledger de revocación</a></li>
+    <li><a href="<%= api_v1_health_path %>">API — health (JSON)</a></li>
+    <li><a href="<%= rails_health_check_path %>">Rails — /up</a></li>
+  </ul>
+</body>
+</html>
